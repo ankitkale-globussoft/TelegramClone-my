@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Runtime data — store.json, uploads/, vapid.json (never commit user data or keys)
+data/
+
+# Secrets / environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build / misc
+dist/
+.vercel/

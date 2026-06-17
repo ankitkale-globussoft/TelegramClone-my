@@ -1,0 +1,29 @@
+# Render Blueprint — deploys the FULL app (frontend + API + WebSocket) as one
+# Node web service. Import this repo at https://render.com → "New +" → "Blueprint".
+services:
+  - type: web
+    name: telegram-clone
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true          # Render generates a strong secret for you
+      - key: VAPID_SUBJECT
+        value: mailto:admin@example.com
+      - key: NODE_VERSION
+        value: "22"
+
+      # ---- Data persistence ----
+      # The FREE plan has an EPHEMERAL filesystem: accounts/messages/uploads are
+      # wiped on every redeploy or spin-down. To keep data, upgrade to a paid
+      # instance, uncomment the `disk` block below, and add an env var:
+      #   - key: DATA_DIR
+      #     value: /data
+      #
+      # disk:
+      #   name: tg-data
+      #   mountPath: /data
+      #   sizeGB: 1

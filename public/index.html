@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram Clone</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ============================ AUTH SCREEN ============================ -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <svg viewBox="0 0 48 48" width="72" height="72">
+          <defs>
+            <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#37aee2" />
+              <stop offset="1" stop-color="#1e96c8" />
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="24" fill="url(#tg)" />
+          <path fill="#fff" d="M10.5 23.3l24-9.3c1.1-.4 2.1.3 1.7 2l-4 19c-.3 1.3-1.1 1.6-2.2 1l-6-4.5-3 2.8c-.3.3-.6.6-1.2.6l.4-6.2 11.3-10.2c.5-.4-.1-.7-.8-.3L16.6 26 11 24.2c-1.2-.4-1.2-1.2.5-1.9z" />
+        </svg>
+      </div>
+      <h1 id="auth-title">Sign in to Telegram</h1>
+      <p id="auth-subtitle" class="auth-subtitle">Please enter your username and password.</p>
+
+      <form id="auth-form" autocomplete="off">
+        <input id="f-username" class="input" type="text" placeholder="Username" autocomplete="off" />
+        <input id="f-displayname" class="input hidden" type="text" placeholder="Display name (optional)" autocomplete="off" />
+        <div class="password-field">
+          <input id="f-password" class="input" type="password" placeholder="Password" autocomplete="off" />
+          <button id="toggle-password" class="password-toggle" type="button" title="Show password" aria-label="Show password">
+            <svg class="eye-show" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+            <svg class="eye-hide hidden" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75C21.27 7.61 17 4.5 12 4.5c-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>
+          </button>
+        </div>
+        <div id="auth-error" class="auth-error"></div>
+        <button id="auth-submit" class="btn-primary" type="submit">Sign In</button>
+      </form>
+
+      <p class="auth-switch">
+        <span id="auth-switch-text">Don't have an account?</span>
+        <a id="auth-switch-link" href="#">Sign Up</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================ APP ============================ -->
+  <div id="app" class="app hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <div id="me-open-settings" class="me" title="Edit profile">
+          <div id="me-avatar" class="avatar"></div>
+          <div class="me-info">
+            <div id="me-name" class="me-name"></div>
+            <div id="me-username" class="me-username"></div>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <button id="new-chat-btn" class="icon-btn" title="New chat">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          </button>
+          <button id="settings-btn" class="icon-btn" title="Settings">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.05.3-.07.62-.07.94 0 .33.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.13.22.39.3.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.25.41.48.41h3.84c.23 0 .43-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.03-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg>
+          </button>
+          <button id="logout-btn" class="icon-btn" title="Log out">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4V5z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.49 4.49 0 0 1 9.5 14z"/></svg>
+        <input id="search-input" class="search-input" type="text" placeholder="Search" />
+      </div>
+
+      <div id="folder-tabs" class="folder-tabs">
+        <button class="folder-tab active" data-folder="all">All</button>
+        <button class="folder-tab" data-folder="direct">Personal</button>
+        <button class="folder-tab" data-folder="group">Groups</button>
+        <button class="folder-tab" data-folder="archived">Archived</button>
+      </div>
+
+      <div id="chat-list" class="chat-list"></div>
+    </aside>
+
+    <!-- Conversation -->
+    <main class="conversation">
+      <div id="empty-state" class="empty-state">
+        <div class="empty-bubble">Select a chat to start messaging</div>
+      </div>
+
+      <section id="chat-view" class="chat-view hidden">
+        <header class="chat-header">
+          <div id="chat-header-open" class="chat-header-open" title="View info">
+            <div id="chat-avatar" class="avatar"></div>
+            <div class="chat-header-info">
+              <div id="chat-title" class="chat-title"></div>
+              <div id="chat-status" class="chat-status"></div>
+            </div>
+          </div>
+          <div class="chat-header-actions">
+            <button id="chat-search-btn" class="icon-btn" title="Search messages">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.49 4.49 0 0 1 9.5 14z"/></svg>
+            </button>
+            <button id="chat-menu-btn" class="icon-btn" title="More">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+            </button>
+            <div id="chat-menu" class="dropdown hidden"></div>
+          </div>
+        </header>
+
+        <!-- in-chat message search -->
+        <div id="chat-search-bar" class="chat-search-bar hidden">
+          <input id="chat-search-input" class="search-input" type="text" placeholder="Search in this chat..." autocomplete="off" />
+          <span id="chat-search-count" class="search-count"></span>
+          <button id="chat-search-close" class="icon-btn">✕</button>
+        </div>
+
+        <!-- pinned message banner -->
+        <div id="pinned-banner" class="pinned-banner hidden">
+          <div class="pinned-bar"></div>
+          <div class="pinned-content">
+            <div class="pinned-label">Pinned message</div>
+            <div id="pinned-text" class="pinned-text"></div>
+          </div>
+          <button id="unpin-btn" class="icon-btn" title="Unpin">✕</button>
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <!-- reply / edit preview -->
+        <div id="compose-context" class="compose-context hidden">
+          <div class="cc-bar"></div>
+          <div class="cc-body">
+            <div id="cc-title" class="cc-title"></div>
+            <div id="cc-text" class="cc-text"></div>
+          </div>
+          <button id="cc-cancel" class="icon-btn">✕</button>
+        </div>
+
+        <!-- emoji picker panel -->
+        <div id="emoji-panel" class="emoji-panel hidden"></div>
+
+        <footer class="composer">
+          <button id="emoji-btn" class="icon-btn composer-icon" title="Emoji">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zM8.5 11a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12 17.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+          </button>
+          <button id="attach-btn" class="icon-btn composer-icon" title="Attach file">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5z"/></svg>
+          </button>
+          <input id="file-input" type="file" class="hidden" />
+          <textarea id="message-input" class="message-input" rows="1" placeholder="Write a message..." autocomplete="off"></textarea>
+          <button id="mic-btn" class="icon-btn composer-icon" title="Record voice message">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+          </button>
+          <button id="send-btn" class="send-btn" title="Send">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </footer>
+
+        <!-- recording overlay -->
+        <div id="recording-bar" class="recording-bar hidden">
+          <span class="rec-dot"></span>
+          <span id="rec-time" class="rec-time">0:00</span>
+          <span class="rec-hint">Recording… release to send</span>
+          <button id="rec-cancel" class="btn-text">Cancel</button>
+          <button id="rec-send" class="btn-text accent">Send</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================ NEW CHAT MODAL ============================ -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">New Chat</h2>
+        <button id="modal-close" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab active" data-tab="direct">Contacts</button>
+        <button class="tab" data-tab="group">New Group</button>
+      </div>
+
+      <div id="tab-direct" class="modal-body">
+        <div class="search-bar modal-search">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.49 4.49 0 0 1 9.5 14z"/></svg>
+          <input id="user-search" class="search-input" type="text" placeholder="Search by username or name" autocomplete="off" />
+        </div>
+        <div id="user-list" class="user-list"></div>
+      </div>
+
+      <div id="tab-group" class="modal-body hidden">
+        <input id="group-name" class="input" type="text" placeholder="Group name" />
+        <div class="modal-hint">Select members:</div>
+        <div id="group-user-list" class="user-list"></div>
+        <button id="create-group-btn" class="btn-primary">Create Group</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ SETTINGS MODAL ============================ -->
+  <div id="settings-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button id="settings-close" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body settings-body">
+        <div class="settings-avatar-row">
+          <div id="settings-avatar" class="avatar settings-avatar"></div>
+          <div class="color-picker" id="color-picker"></div>
+        </div>
+
+        <label class="field-label">Display name</label>
+        <input id="set-displayname" class="input" type="text" maxlength="40" placeholder="Display name" />
+
+        <label class="field-label">Username</label>
+        <input id="set-username" class="input" type="text" maxlength="20" placeholder="username" />
+
+        <label class="field-label">Bio</label>
+        <input id="set-bio" class="input" type="text" maxlength="120" placeholder="A few words about you" />
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">Show "last seen"</div>
+            <div class="toggle-sub">Let others see when you were last online</div>
+          </div>
+          <label class="switch"><input id="set-lastseen" type="checkbox" /><span class="slider"></span></label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">Desktop notifications</div>
+            <div class="toggle-sub">Get notified about new messages</div>
+          </div>
+          <label class="switch"><input id="set-notifications" type="checkbox" /><span class="slider"></span></label>
+        </div>
+
+        <div class="settings-section-title">Change password</div>
+        <input id="set-curpass" class="input" type="password" placeholder="Current password" autocomplete="off" />
+        <input id="set-newpass" class="input" type="password" placeholder="New password" autocomplete="off" />
+
+        <div id="settings-error" class="auth-error"></div>
+        <button id="settings-save" class="btn-primary">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ FORWARD MODAL ============================ -->
+  <div id="forward-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Forward to…</h2>
+        <button id="forward-close" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="forward-list" class="user-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ CHAT INFO MODAL ============================ -->
+  <div id="info-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="info-heading">Info</h2>
+        <button id="info-close" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-top">
+          <div id="info-avatar" class="avatar settings-avatar"></div>
+          <div class="info-id">
+            <div id="info-name" class="info-name"></div>
+            <div id="info-sub" class="info-sub"></div>
+          </div>
+        </div>
+
+        <div id="info-bio-row" class="info-field hidden">
+          <div class="info-field-label">Bio</div>
+          <div id="info-bio" class="info-field-value"></div>
+        </div>
+
+        <!-- group-only controls -->
+        <div id="info-group" class="hidden">
+          <div class="info-field">
+            <div class="info-field-label">Group name</div>
+            <div class="info-rename-row">
+              <input id="info-name-input" class="input" type="text" maxlength="60" />
+              <button id="info-rename-btn" class="btn-text accent">Save</button>
+            </div>
+          </div>
+          <div class="info-members-head">
+            <span id="info-members-count"></span>
+            <button id="info-add-btn" class="btn-text accent">+ Add</button>
+          </div>
+          <div id="info-members" class="user-list"></div>
+          <button id="info-leave-btn" class="btn-primary danger-btn">Leave Group</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- image lightbox -->
+  <div id="lightbox" class="lightbox hidden">
+    <a id="lightbox-download" class="lightbox-download" title="Download" download>
+      <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+    </a>
+    <button id="lightbox-close" class="lightbox-close">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <!-- floating context menu + reaction picker (positioned in JS) -->
+  <div id="msg-menu" class="dropdown hidden"></div>
+  <div id="reaction-picker" class="reaction-picker hidden"></div>
+
+  <!--
+    Backend base URL. Leave EMPTY when the frontend and backend are served from
+    the SAME origin (e.g. the whole app on Render). Only set this to your backend
+    URL (e.g. "https://your-app.onrender.com") when hosting the frontend
+    separately, such as a static deploy on Vercel.
+  -->
+  <script>window.TG_API_BASE = "";</script>
+  <script src="app.js"></script>
+</body>
+</html>
